@@ -53,7 +53,7 @@ PlasmoidItem {
         shownItems: Kicker.RecentUsageModel.OnlyApps
         ordering: Kicker.RecentUsageModel.Recent
     }
-    readonly property bool showRecentApps: NativeLauncher.DesktopWidgetSettings.showRecentDockApps
+    readonly property bool showRecentApps: false  // 关闭“最近使用应用”图标（原: NativeLauncher.DesktopWidgetSettings.showRecentDockApps）
     onShowRecentAppsChanged: updateRecentApps()
     function updateRecentApps() {
         if (!showRecentApps) {

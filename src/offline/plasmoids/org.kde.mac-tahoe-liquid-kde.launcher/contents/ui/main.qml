@@ -224,6 +224,38 @@ PlasmoidItem {
     Plasmoid.icon: Plasmoid.configuration.useCustomButtonImage && Plasmoid.configuration.customButtonImage
         ? Plasmoid.configuration.customButtonImage : Plasmoid.configuration.icon
 
+    function addToDock(favoriteId) {
+        let url = String(favoriteId || "").trim();
+        if (!url) {
+            return;
+        }
+        if (url.indexOf("preferred://") !== 0 && url.indexOf("applications:") !== 0) {
+            url = "applications:" + url.split("/").pop();
+            if (!url.endsWith(".desktop")) {
+                url += ".desktop";
+            }
+        }
+        const cells = NativeLauncher.DockMetrics.cells;
+        const ownWindow = kicker.Window.window;
+        let cell = null;
+        for (let i = 0; i < cells.length; ++i) {
+            const c = cells[i];
+            if (!c || !c.taskManager || !c.applet) {
+                continue;
+            }
+            if (c.panelWindow === ownWindow) {
+                cell = c;
+                break;
+            }
+            if (!cell) {
+                cell = c;
+            }
+        }
+        if (cell && typeof cell.applet.addLauncher === "function") {
+            cell.applet.addLauncher(url);
+        }
+    }
+
     function action_menuedit() {
         processRunner.runMenuEditor();
     }

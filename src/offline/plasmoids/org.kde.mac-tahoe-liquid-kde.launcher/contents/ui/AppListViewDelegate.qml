@@ -52,6 +52,10 @@ T.ItemDelegate {
 		actionMenu.open(x, y);
 	}
 	function actionTriggered(actionId, actionArgument) {
+		if (actionId === "_dock_add") {
+			kicker.addToDock(actionArgument && actionArgument.favoriteId ? actionArgument.favoriteId : model.favoriteId);
+			return;
+		}
 		var close = (Tools.triggerAction(triggerModel, index, actionId, actionArgument) === true);
 		if (close) { root.toggle(); }
 	}

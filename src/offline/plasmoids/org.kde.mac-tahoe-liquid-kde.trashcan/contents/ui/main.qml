@@ -92,7 +92,10 @@ PlasmoidItem {
         }
     }
 
-    Plasmoid.onActivated: Qt.openUrlExternally("trash:/")
+    function openTrash(): void {
+        executable.exec("gio open 'trash:/'");
+    }
+    Plasmoid.onActivated: root.openTrash()
 
     // trash monitoring (polls every 3 s)
     P5Support.DataSource {
@@ -139,7 +142,7 @@ PlasmoidItem {
         case Qt.Key_Enter:
         case Qt.Key_Return:
         case Qt.Key_Select:
-            Plasmoid.activated();
+            root.openTrash();
             break;
         }
     }
@@ -150,15 +153,9 @@ PlasmoidItem {
     // context menu
     Plasmoid.contextualActions: [
         PlasmaCore.Action {
-            text: i18n("Configure Trash")
-            icon.name: "configure"
-            visible: settingsRoute.available
-            onTriggered: executable.exec(settingsRoute.program + "--section=dock_bar --widget=" + Plasmoid.id)
-        },
-        PlasmaCore.Action {
             text: i18n("Open")
             icon.name: "document-open-symbolic"
-            onTriggered: Plasmoid.activated()
+            onTriggered: root.openTrash()
         },
         PlasmaCore.Action {
             text: i18n("Empty Trash")
@@ -183,7 +180,7 @@ PlasmoidItem {
         activeFocusOnTab: true
         hoverEnabled: true
 
-        onClicked: Plasmoid.activated()
+        onClicked: root.openTrash()
 
         // macOS Dock separator between the apps and the Trash.
         Rectangle {

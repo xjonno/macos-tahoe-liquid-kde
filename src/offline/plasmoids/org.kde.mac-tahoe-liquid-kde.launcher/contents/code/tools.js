@@ -12,6 +12,16 @@ function fillActionMenu(i18n, actionMenu, actionList, favoriteModel, favoriteId)
     // pins, recent docs…) is dropped.
     var actions = createFavoriteActions(i18n, favoriteModel, favoriteId) || [];
 
+    // 添加到程序坞（固定到 MacTahoe Liquid Dock）
+    if (favoriteId) {
+        actions.push({
+            actionId: "_dock_add",
+            text: "添加到程序坞",
+            icon: "desktop",
+            actionArgument: { favoriteId: favoriteId }
+        });
+    }
+
     var kept = [
         { actionId: "addToDesktop", text: null },
         { actionId: "editApplication", text: i18n("Edit…") },

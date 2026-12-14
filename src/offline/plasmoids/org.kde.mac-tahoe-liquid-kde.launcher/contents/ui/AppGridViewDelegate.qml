@@ -66,6 +66,10 @@ Item {
 		Tools.fillActionMenu(i18n, actionMenu, actionList, globalFavorites, model.favoriteId);
 	}
 	onActionTriggered: (actionId, actionArgument) => {
+		if (actionId === "_dock_add") {
+			kicker.addToDock(actionArgument && actionArgument.favoriteId ? actionArgument.favoriteId : model.favoriteId);
+			return;
+		}
 		if (Tools.triggerAction(triggerModel, model.index, actionId, actionArgument) === true) {
 			kicker.expanded = false;
 		}
